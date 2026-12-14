@@ -1,0 +1,7 @@
+# Local files and trust boundary
+
+Use a single-user local machine, trusted files and unique output paths in a private directory. The dense CLI runs no server, fetches no embeddings and sends no telemetry. Package installation may fetch build tools. Generated HTML runs its bundled script locally under a hash-based script policy. User strings are serialized as escaped JSON and rendered as text. Do not open untrusted modified reports as if they were signed originals.
+
+The example writes the vectors it generates. Comparisons omit input vectors and arbitrary metadata from the output. Reports still include all IDs and labels, rankings, expected IDs, scores, route evidence, source digests and machine details. JSON downloads retain those fields. Treat every output and CI artifact as sensitive. There is no encryption, automatic expiration or remote deletion. Review before copying, set CI retention intentionally and delete local outputs and browser downloads when done.
+
+Input validation checks finite numbers, dimensions, identifiers and embedding versions. Model identity is a caller assertion. SHA-256 detects changes for replay and offers no authentication. A deliberately oversized line, deep document, large repeat count, report or hostile recipe may exhaust memory or CPU. Preflight is approximate. Never expose this CLI directly as a public upload endpoint. A killed run may leave a hidden temporary directory beside the intended output. Clean up only your own staging files. The sparse server has its own loopback-only boundary in the README.

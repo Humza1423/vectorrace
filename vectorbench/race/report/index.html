@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-$$DIGEST$$'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>VectorRace · Retrieval inspector</title>
+<style>$$CSS$$</style>
+</head>
+<body>
+<header>
+  <div class="wordmark"><svg width="29" height="26" viewBox="0 0 29 26" fill="currentColor" aria-hidden="true"><path d="M0 2h6.4L12 12l-3 5.6zm9.6 0h6.3l1.6 2.9-3.1 5.6zM22 2h6.8L15.2 25h-2.1l-2.7-4.7z"/></svg>VectorRace</div>
+  <nav aria-label="Report"><button data-page="Inspect">Inspect</button><button data-page="Sweep">Sweep</button><button data-page="Visits">Visits</button></nav>
+  <div class="actions">
+    <button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 6"/></svg></button>
+    <button id="download" aria-label="Export report JSON"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12M7 10l5 5 5-5"/></svg><span>Export JSON</span></button>
+  </div>
+</header>
+<div class="shell">
+<aside>
+  <div id="splits" class="segments" aria-label="Query set"></div>
+  <label class="filter"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Find query" aria-label="Find query"></label>
+  <div class="side-caption caption"><span>Query</span><span id="metric"></span></div>
+  <div id="queries"></div>
+  <select id="mobile" aria-label="Select query"></select>
+  <div id="dataset"></div>
+</aside>
+<main>
+  <section class="intro">
+    <div><div class="caption" id="eyebrow"></div><h1 id="title"></h1></div>
+    <div class="controls"><label class="caption" id="probing">Lists probed</label><div id="probes" class="segments" aria-labelledby="probing"></div></div>
+  </section>
+  <section id="content" aria-live="polite"></section>
+</main>
+</div>
+<script id="data" type="application/json">$$DATA$$</script>
+<script>$$CODE$$</script>
+</body>
+</html>

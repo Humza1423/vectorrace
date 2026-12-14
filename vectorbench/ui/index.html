@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VectorBench · Retrieval inspector</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true">
+          <path
+            d="M2 3l9 24M12 3l9 24L32 3"
+            stroke="#4230c5"
+            fill="none"
+            stroke-width="5"
+          /></svg
+        >VectorBench
+      </div>
+      <span id="corpus"></span
+      ><button id="export" disabled>Export JSON ↓</button>
+    </header>
+    <main>
+      <form id="form">
+        <div class="query">
+          <span aria-hidden="true">⌕</span
+          ><input
+            aria-label="Search the corpus"
+            id="query"
+            required
+            maxlength="320"
+            autocomplete="off"
+            placeholder="Search the local index"
+          /><button class="primary" id="run">Compare ↗</button>
+        </div>
+        <div id="examples"></div>
+      </form>
+      <div id="alert" role="alert" hidden></div>
+      <div id="layout">
+        <aside>
+          <div class="section">
+            <h2>Search controls</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="controls">
+            <label
+              >Hash bits <output id="bitsOut"></output
+              ><input
+                id="bits"
+                type="range"
+                min="4"
+                max="14"
+                value="9"
+                aria-label="Hash bits"
+            /></label>
+            <label
+              >Tables <output id="tablesOut"></output
+              ><input
+                id="tables"
+                type="range"
+                min="1"
+                max="12"
+                value="6"
+                aria-label="Tables"
+            /></label>
+          </div>
+          <div class="selectors">
+            <label
+              >Probe radius<select id="radius">
+                <option value="0">0 · exact bucket</option>
+                <option value="1" selected>1 · flip one bit</option>
+                <option value="2">2 · up to two</option>
+              </select></label
+            >
+            <label
+              >Top K<select id="k">
+                <option>5</option>
+                <option selected>10</option>
+                <option>20</option>
+                <option>30</option>
+              </select></label
+            >
+          </div>
+          <details open>
+            <summary>Bucket probes</summary>
+            <div class="table-head">
+              <span>TABLE</span><span>QUERY HASH</span><span>NEW</span>
+            </div>
+            <div id="hashes"></div>
+            <p id="guide">
+              Each table adds documents within the selected number of bit flips.
+              Repeated hits count once.
+            </p>
+          </details>
+        </aside>
+        <section id="results" hidden>
+          <div class="map">
+            <div class="numbers">
+              <div><span id="recallTitle">Recall</span><b id="recall"></b></div>
+              <div><span>Scored by LSH</span><b id="candidates"></b></div>
+              <div><span>Exact scan</span><b id="exactTime"></b></div>
+              <div><span>LSH search</span><b id="lshTime"></b></div>
+            </div>
+            <canvas
+              id="atlas"
+              aria-label="One square per indexed document, in source order"
+              role="img"
+            ></canvas>
+            <div class="legend">
+              <span class="keep" id="keep"></span
+              ><span class="miss" id="miss"></span
+              ><span class="candidate">Other candidates</span
+              ><span class="out">Skipped</span>
+            </div>
+          </div>
+          <div class="rank">
+            <h2>Nearest neighbors</h2>
+            <span>Cosine similarity</span>
+          </div>
+          <div class="lists">
+            <div>
+              <h3 id="all"></h3>
+              <div id="exact"></div>
+            </div>
+            <div>
+              <h3 id="subset"></h3>
+              <div id="approx"></div>
+            </div>
+          </div>
+          <div id="detail" hidden></div>
+          <small
+            >One square per document. Select a result to inspect its text. Times
+            are single warm-index observations and exclude query
+            encoding.</small
+          >
+        </section>
+        <div id="empty">
+          Enter a term from your indexed documents to compare exact and
+          approximate search.
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>Local TF-IDF · Random hyperplane LSH</span
+      ><span>Rayan Ali + Hamzah Ali</span>
+    </footer>
+  </body>
+</html>

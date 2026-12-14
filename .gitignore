@@ -1,0 +1,23 @@
+.venv/
+*.egg-info/
+dist/
+build/
+*.vb
+artifacts/
+__pycache__/
+.ruff_cache/
+*.so
+*.pyd
+*.dylib
+# README and demo run outputs can contain private IDs and labels.
+/vectors.jsonl
+/queries.jsonl
+/example/
+/audit/
+/replay/
+/ci-run/
+/demo-check/
+/recorded/
+/replayed/
+/full/
+.race-*/
